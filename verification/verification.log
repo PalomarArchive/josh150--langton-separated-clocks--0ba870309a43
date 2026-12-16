@@ -1,0 +1,520 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Building Specification
+Building R4/Model
+Building R4/States
+Building R4/Geometry
+Building R4/Fold
+Building R4/Recurrence
+Building R4/Rate
+Building R4/Strip
+Building R4/Exponential
+Building R4
+'R4.r4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Bridge
+Building Existence
+'R4.M_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building R4/Walk
+Building R4/Paths
+Building R4/Moment
+Building R4/Center
+Building R4/Sweep
+Building R4/Clock
+Building R4/Price
+Building R4/Sharp
+'R4.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building R4/Binary
+Building R4/Even
+Building R4/Attain
+Building R4/Faces
+Building Solution
+'auditedR4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'auditedFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'auditedSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'auditedExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Nonlinear
+Building Transfer
+Building Base
+Building Area
+Building Axes
+Building Lower
+Building Upper
+Building OddSpec
+Building Formula
+Building ExactOdd
+'R4.Odd.exactOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Prices
+Building Closed
+Building Combined
+'R4.Prices.evenClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R4.Prices.oddPrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonlinear.exact_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonlinear.odd_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonlinear.exact_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonlinear.exact_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Comparison
+Building Rigidity
+Building AntRigidity
+'Compare.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compare.field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compare.inward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compare.smoothOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compare.smoothIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compare.smoothGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.antCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for 32 targets in 41 modules.
+replaying AntRigidity
+adding thmDecl _private.Combined.0.Nonlinear.site_lb
+adding thmDecl Nonlinear.odd_rigid
+adding thmDecl Nonlinear.exact_odd._simp_1_1
+adding thmDecl Nonlinear.exact_odd._simp_1_2
+adding thmDecl Nonlinear.exact_odd
+adding defnDecl R4.Odd.Z.match_1
+adding thmDecl _private.Upper.0.R4.Odd.Z.match_1.eq_2
+adding thmDecl R4.Odd.Z._proof_1
+adding defnDecl R4.Odd.Z
+adding thmDecl R4.Odd.Z.eq_4
+adding thmDecl R4.Odd.move._proof_1_14
+adding defnDecl R4.Odd.width
+adding thmDecl R4.Odd.seam
+adding thmDecl R4.Odd.move._proof_1_3
+adding thmDecl R4.Odd.L.eq_1
+adding thmDecl R4.Odd.advance._proof_1_6
+adding thmDecl R4.Odd.zBound._proof_1_6
+adding thmDecl R4.Odd.positiveX._unary
+adding thmDecl R4.Odd.positiveX
+adding thmDecl R4.Odd.incX
+adding thmDecl R4.Odd.incY
+adding thmDecl R4.Odd.monoY
+adding thmDecl R4.Odd.major._proof_1_1
+adding thmDecl R4.Odd.major
+adding thmDecl R4.Odd.diag._proof_1_1
+adding thmDecl R4.Odd.diag
+adding thmDecl R4.Odd.Z.eq_3
+adding thmDecl R4.Odd.zBound._proof_1_7
+adding thmDecl R4.Odd.Z.eq_2
+adding thmDecl R4.Odd.Z.eq_1
+adding thmDecl R4.Odd.zBound
+adding thmDecl R4.Odd.move._proof_1_5
+adding defnDecl R4.Odd.rad
+adding defnDecl R4.Odd.sign
+adding defnDecl R4.Odd.ray
+adding defnDecl R4.Odd.tick
+adding thmDecl R4.Odd.swap
+adding thmDecl R4.Odd.widthPos
+adding thmDecl R4.Odd.move._proof_1_7
+adding thmDecl R4.Odd.move._proof_1_12
+adding thmDecl R4.Odd.move._proof_1_13
+adding thmDecl R4.Odd.advance._proof_1_7
+adding thmDecl R4.Odd.advance
+adding thmDecl R4.Odd.move._proof_1_6
+adding thmDecl R4.Odd.move._proof_1_9
+adding thmDecl R4.Odd.move._proof_1_2
+adding thmDecl R4.Odd.move._proof_1_11
+adding thmDecl R4.Odd.move._proof_1_10
+adding thmDecl R4.Odd.move._proof_1_8
+adding thmDecl R4.Odd.move
+adding thmDecl R4.Odd.gains
+adding thmDecl R4.Odd.headBound._proof_1_2
+adding thmDecl R4.Odd.headBound._proof_1_3
+adding thmDecl R4.Odd.headBound
+adding thmDecl R4.Odd.field._proof_1_2
+adding thmDecl R4.Odd.area.eq_1
+adding thmDecl R4.Odd.field._proof_1_3
+adding thmDecl R4.Odd.exactGap
+adding thmDecl R4.Odd.field
+adding thmDecl R4.Odd.upper
+adding thmDecl R4.Odd.rad.eq_1
+adding thmDecl R4.Odd.sign.eq_1
+adding thmDecl R4.Odd.tick.eq_1
+adding defnDecl _private.Upper.0.R4.Odd.Z.match_1.splitter
+adding thmDecl _private.Upper.0.R4.Odd.Z.match_1.eq_1
+adding thmDecl _private.Upper.0.R4.Odd.Z.match_1.eq_4
+adding thmDecl R4.Odd.width.eq_1
+adding thmDecl _private.Upper.0.R4.Odd.Z.match_1.eq_3
+adding thmDecl R4.Odd.propagate._proof_1_6
+adding thmDecl R4.Odd.L.eq_1
+adding defnDecl R4.Odd.propagate.match_1_1
+adding thmDecl R4.Odd.site._proof_1_8
+adding thmDecl R4.Odd.site._proof_1_7
+adding thmDecl R4.Odd.site._proof_1_4
+adding thmDecl R4.Odd.site._proof_1_2
+adding thmDecl R4.Odd.site._proof_1_5
+adding thmDecl R4.Odd.site._proof_1_1
+adding thmDecl R4.Odd.site._proof_1_6
+adding thmDecl R4.Odd.site._proof_1_3
+adding thmDecl R4.Odd.site
+adding defnDecl R4.Odd.A
+adding thmDecl R4.Odd.D._proof_1
+adding defnDecl R4.Odd.B
+adding defnDecl R4.Odd.D
+adding thmDecl R4.Odd.advanceY
+adding thmDecl R4.Odd.H.eq_1
+adding thmDecl R4.Odd.V.eq_1
+adding thmDecl R4.Odd.advanceX
+adding thmDecl R4.Odd.square
+adding thmDecl R4.Odd.start._proof_1_1
+adding thmDecl R4.Odd.start._proof_1_2
+adding thmDecl R4.Odd.start
+adding thmDecl R4.Odd.boundary
+adding thmDecl R4.Odd.propagate._proof_1_5
+adding thmDecl R4.Odd.propagate._proof_1_4
+adding thmDecl R4.Odd.propagate._unary
+adding thmDecl R4.Odd.propagate
+adding thmDecl R4.Odd.fieldLower
+adding thmDecl R4.Odd.corner
+adding thmDecl R4.Odd.ty.eq_1
+adding thmDecl R4.Odd.tx.eq_1
+adding thmDecl R4.Odd.baseY._proof_1_11
+adding thmDecl R4.Odd.baseY._proof_1_6
+adding defnDecl Nonlinear.Coloring
+adding defnDecl Nonlinear.Field
+adding defnDecl Nonlinear.Head
+adding defnDecl Nonlinear.legal
+adding thmDecl _private.Nonlinear.0.LocalDrops.least
+adding defnDecl _private.Nonlinear.0.LocalDrops.low
+adding thmDecl LocalDrops.table._proof_1
+adding defnDecl LocalDrops.table
+adding thmDecl _private.Nonlinear.0.LocalDrops.low_le
+adding thmDecl _private.Nonlinear.0.LocalDrops.at_low
+adding thmDecl LocalDrops.nonneg
+adding thmDecl LocalDrops.descend
+adding thmDecl LocalDrops.sandwich
+adding thmDecl LocalDrops.transfer
+adding thmDecl R4.Odd.baseY._proof_1_8
+adding thmDecl Ant.optimum.eq_1
+adding defnDecl Nonlinear.headFits
+adding defnDecl Nonlinear.restrict
+adding defnDecl Nonlinear.expand
+adding thmDecl Nonlinear.total_eq
+adding defnDecl Nonlinear.fits
+adding thmDecl Nonlinear.expand_fits
+adding thmDecl Nonlinear.expand_legal
+adding thmDecl R4.Odd.baseY._proof_1_10
+adding defnDecl Nonlinear.fieldFits
+adding thmDecl Nonlinear.compress._proof_1
+adding defnDecl Nonlinear.compress
+adding thmDecl Nonlinear.compress_bounds
+adding thmDecl Nonlinear.compress_total
+adding thmDecl R4.Odd.baseY._proof_1_9
+adding thmDecl R4.Odd.first._proof_1_2
+adding thmDecl Nonlinear.compress_field
+adding defnDecl R4.Odd.mid
+adding thmDecl R4.Odd.first
+adding thmDecl R4.Odd.baseY._proof_1_7
+adding thmDecl Nonlinear.compress_legal
+adding thmDecl Nonlinear.replace
+adding thmDecl Nonlinear.budgets
+adding thmDecl LocalDrops.opposite._proof_1_1
+adding thmDecl R4.Odd.baseY._proof_1_1
+adding thmDecl LocalDrops.opposite
+adding thmDecl R4.Odd.baseY._proof_1_2
+adding thmDecl LocalDrops.binary_gap._proof_1_1
+adding thmDecl LocalDrops.binary_gap
+adding defnDecl R4.Odd.V
+adding defnDecl R4.Odd.ty
+adding thmDecl R4.Odd.baseY._proof_1_5
+adding defnDecl Nonlinear.optimum
+adding thmDecl Nonlinear.optimum.eq_1
+adding thmDecl Nonlinear.restrict.eq_1
+adding thmDecl Nonlinear.compress.eq_1
+adding thmDecl Nonlinear.total_budgets
+adding thmDecl Nonlinear.same_optimum._simp_1_3
+adding thmDecl Nonlinear.same_optimum
+adding thmDecl LocalDrops.table.congr_simp
+adding defnDecl R4.Odd.H
+adding thmDecl R4.Odd.flipY._proof_1_2
+adding thmDecl R4.Odd.flipY._proof_1_1
+adding thmDecl R4.Odd.flipY._proof_1_3
+adding thmDecl R4.Odd.flipY._proof_1_4
+adding thmDecl R4.Odd.flipY
+adding thmDecl R4.Odd.revY
+adding thmDecl R4.Odd.transverseY
+adding thmDecl R4.Odd.baseY._proof_1_4
+adding thmDecl R4.Odd.baseY
+adding thmDecl R4.Odd.flipX._proof_1_1
+adding thmDecl R4.Odd.baseX._proof_1_8
+adding defnDecl R4.Odd.tx
+adding thmDecl R4.Odd.baseX._proof_1_2
+adding thmDecl R4.Odd.baseX._proof_1_10
+adding thmDecl R4.Odd.baseX._proof_1_5
+adding thmDecl R4.Odd.flipX._proof_1_2
+adding thmDecl R4.Odd.flipX._proof_1_3
+adding thmDecl R4.Odd.areaSum._proof_1_2
+adding thmDecl R4.Odd.flipX._proof_1_4
+adding thmDecl R4.Odd.areaSum._proof_1_1
+adding defnDecl R4.Odd.embed
+adding thmDecl R4.Odd.subset._proof_1_2
+adding thmDecl R4.Odd.flipX
+adding thmDecl R4.Odd.revX
+adding thmDecl R4.Odd.subset._proof_1_1
+adding thmDecl R4.Odd.transverseX
+adding thmDecl R4.Odd.subset
+adding thmDecl R4.Odd.inject._proof_1_2
+adding thmDecl R4.Odd.baseX._proof_1_9
+adding thmDecl R4.Odd.inject._proof_1_6
+adding thmDecl R4.Odd.inject._proof_1_8
+adding thmDecl R4.Odd.baseX._proof_1_1
+adding thmDecl R4.Odd.inject._proof_1_5
+adding thmDecl R4.Odd.inject._proof_1_9
+adding thmDecl R4.Odd.baseX._proof_1_11
+adding thmDecl R4.Odd.inject._proof_1_7
+adding thmDecl R4.Odd.inject._proof_1_3
+adding thmDecl R4.Odd.inject._proof_1_4
+adding thmDecl R4.Odd.baseX._proof_1_4
+adding thmDecl R4.Odd.inject
+adding thmDecl R4.Odd.areaImage
+adding thmDecl R4.Odd.areaSum._proof_1_4
+adding thmDecl R4.Odd.baseX._proof_1_3
+adding thmDecl R4.Odd.areaSum._proof_1_3
+adding thmDecl R4.Odd.baseX._proof_1_6
+adding thmDecl R4.Odd.baseX
+adding thmDecl R4.Odd.baseY._proof_1_3
+adding thmDecl R4.Odd.mid.eq_1
+adding thmDecl R4.Odd.center._proof_1_3
+adding thmDecl R4.Odd.areaSum
+adding thmDecl R4.Odd.embed.eq_1
+adding thmDecl R4.Odd.center._proof_1_4
+adding thmDecl R4.Odd.center._proof_1_5
+adding thmDecl R4.Odd.center._proof_1_2
+adding thmDecl R4.Odd.baseX._proof_1_7
+adding thmDecl R4.Odd.center._proof_1_1
+adding thmDecl R4.Odd.center
+adding thmDecl R4.Odd.edgeX
+adding thmDecl R4.Odd.edgeY
+adding thmDecl R4.Odd.witness._proof_1_1
+adding thmDecl Ant.oddField.eq_1
+adding thmDecl R4.Odd.witness._proof_1_3
+adding thmDecl R4.Odd.witness._proof_1_4
+adding thmDecl R4.Odd.witness._proof_1_2
+adding thmDecl R4.Odd.witness._proof_1_7
+adding thmDecl R4.Odd.witness
+adding thmDecl Ant.oddSum.eq_1
+adding thmDecl R4.Odd.head_equiv
+adding thmDecl R4.Odd.lower._proof_1_3
+adding thmDecl R4.Odd.lower
+adding thmDecl R4.Odd.exactOdd
+adding thmDecl Ant.ExactOddClaim._proof_1
+adding thmDecl Ant.oddSum._proof_1
+adding defnDecl Ant.oddSum
+adding defnDecl Ant.oddField
+adding thmDecl Ant.oddHead._proof_1
+adding defnDecl Ant.oddHead
+adding defnDecl Ant.ExactOddClaim
+adding thmDecl R4.Odd.fromCorner._proof_1_3
+adding thmDecl R4.Odd.fromCorner._proof_1_5
+adding thmDecl R4.Odd.K._proof_1
+adding defnDecl R4.Odd.K
+adding thmDecl R4.Odd.mixedDiff
+adding thmDecl R4.Odd.K.eq_1
+adding thmDecl R4.Odd.bottom
+adding thmDecl R4.Odd.left
+adding defnDecl R4.Odd.fromCorner.match_1_1
+adding thmDecl R4.Odd.fromCorner._proof_1_4
+adding thmDecl R4.Odd.fromCorner._unary
+adding thmDecl R4.Odd.fieldFormula._proof_1_1
+adding thmDecl R4.Odd.fromCorner
+adding thmDecl R4.Odd.top
+adding thmDecl R4.Odd.telescope
+adding thmDecl R4.Odd.fieldFormula._proof_1_2
+adding thmDecl R4.Odd.fieldFormula
+adding thmDecl R4.Odd.headCost.eq_1
+adding thmDecl Ant.oddHead.eq_1
+adding thmDecl R4.Odd.headFormula._proof_1_3
+adding thmDecl R4.Odd.headFormula
+adding defnDecl R4.Prices.D
+adding thmDecl R4.Prices.recD
+adding thmDecl R4.Prices.leftD
+adding thmDecl R4.Prices.rightD
+adding thmDecl R4.Prices.edgeR
+adding thmDecl R4.Prices.edgeL
+adding thmDecl R4.Prices.A._proof_1
+adding thmDecl R4.Prices.D.eq_1
+adding defnDecl R4.Prices.A
+adding thmDecl R4.Prices.extend
+adding thmDecl R4.Odd.headCost.eq_1
+adding thmDecl _private.Prices.0.Ant.faces.match_1.eq_1
+adding thmDecl _private.Prices.0.Ant.faces.match_1.eq_2
+adding defnDecl _private.Prices.0.Ant.faces.match_1.splitter
+adding thmDecl R4.Prices.A.eq_1
+adding thmDecl R4.Prices.oddD
+adding thmDecl R4.Prices.evenPrices._simp_1_3
+adding defnDecl R4.Prices.block
+adding thmDecl R4.Prices.block.eq_1
+adding thmDecl R4.Prices.telescoping
+adding defnDecl R4.Prices.S
+adding thmDecl R4.Prices.S.eq_1
+adding thmDecl R4.Prices.oddPrices
+adding defnDecl Rigidity.Graph
+adding defnDecl Rigidity.ok
+adding defnDecl Rigidity.legal
+adding thmDecl Rigidity.legal.congr_simp
+adding defnDecl Rigidity.good
+adding defnDecl Rigidity.low
+adding thmDecl Rigidity.peak._proof_1
+adding defnDecl Rigidity.peak
+adding defnDecl Rigidity.D
+adding defnDecl Rigidity.rev
+adding defnDecl Rigidity.high
+adding defnDecl Rigidity.pinned
+adding thmDecl Rigidity.pinned.congr_simp
+adding defnDecl Rigidity.total
+adding thmDecl Rigidity.diff
+adding thmDecl R4.Prices.evenD
+adding thmDecl Rigidity.sumLegal
+adding thmDecl Rigidity.leD
+adding defnDecl Rigidity.base
+adding thmDecl Rigidity.lower
+adding thmDecl Rigidity.sandwich
+adding thmDecl Rigidity.price
+adding defnDecl Rigidity.feasible
+adding thmDecl Rigidity.least
+adding thmDecl Rigidity.high.congr_simp
+adding thmDecl Rigidity.high.eq_1
+adding thmDecl Rigidity.D.congr_simp
+adding thmDecl Rigidity.minLegal
+adding thmDecl Rigidity.residual
+adding thmDecl Rigidity.reverse
+adding defnDecl Rigidity.arc
+adding thmDecl Rigidity.bridge
+adding thmDecl Rigidity.total.eq_1
+adding thmDecl Ant.point.eq_1
+adding thmDecl R4.Prices.evenPrices
+adding thmDecl Rigidity.bounds
+adding thmDecl Ant.oddSum.eq_1
+adding thmDecl R4.Prices.diagonal
+adding defnDecl Rigidity.additive
+adding defnDecl Rigidity.fits
+adding defnDecl Rigidity.forced
+adding thmDecl Rigidity.variation
+adding thmDecl R4.Prices.evenClosed
+adding thmDecl Rigidity.nonlinear
+adding thmDecl R4.Odd.nextCoord._proof_1_3
+adding thmDecl Rigidity.antCriterion._simp_1_1
+adding thmDecl Rigidity.antCriterion
+adding thmDecl Rigidity.constantCycle._proof_1_1
+adding thmDecl R4.Odd.nextCoord._proof_1_2
+adding defnDecl R4.Odd.coord
+adding thmDecl R4.Odd.nextCoord
+adding thmDecl R4.Odd.sweep._proof_2
+adding defnDecl R4.Odd.sweep.match_1
+adding thmDecl R4.Odd.sweep._proof_1
+adding defnDecl R4.Odd.sweep
+adding thmDecl R4.Odd.sweep.eq_3
+adding defnDecl _private.Base.0.R4.Odd.sweep.match_1.splitter
+adding defnDecl R4.Odd.X
+adding defnDecl R4.Odd.L
+adding thmDecl _private.Base.0.R4.Odd.sweep.match_1.eq_3
+adding thmDecl R4.Odd.inside._proof_1_2
+adding thmDecl Ant.point.eq_2
+adding thmDecl Rigidity.constantCycle
+adding defnDecl Rigidity.exactSite
+adding thmDecl Rigidity.exactForced
+adding defnDecl Rigidity.uniqueShape
+adding thmDecl Rigidity.splitOff._simp_1_2
+adding thmDecl Rigidity.splitOff
+adding thmDecl R4.Odd.sweep.eq_2
+adding thmDecl R4.Odd.inside._proof_1_4
+adding thmDecl Rigidity.attained
+adding thmDecl Rigidity.pin
+adding thmDecl Rigidity.forcedExact._proof_1_2
+adding thmDecl Rigidity.criterion
+adding thmDecl _private.Base.0.R4.Odd.sweep.match_1.eq_1
+adding thmDecl R4.Odd.area._proof_1
+adding thmDecl R4.Odd.inside._proof_1_1
+adding thmDecl Nonlinear.exact_even._simp_1_1
+adding thmDecl Rigidity.forcedExact._proof_1_1
+adding thmDecl Nonlinear.binary_field._proof_1_1
+adding thmDecl Rigidity.forcedExact
+adding defnDecl R4.Odd.area
+adding thmDecl R4.Odd.sweep.eq_1
+adding thmDecl R4.Odd.inside._proof_1_3
+adding thmDecl Nonlinear.binary_field
+adding thmDecl Rigidity.cyclic
+adding thmDecl Rigidity.uniqueShape.eq_1
+adding thmDecl Nonlinear.binary_budgets
+adding thmDecl Nonlinear.exact_even._simp_1_2
+adding thmDecl Nonlinear.exact_even
+adding thmDecl Nonlinear.root_lower
+adding thmDecl Nonlinear.binary_rigid
+adding defnDecl R4.Odd.headCost
+adding defnDecl R4.Odd.sweep._sunfold
+adding thmDecl R4.Odd.coord.eq_1
+adding thmDecl R4.Odd.X.eq_1
+adding thmDecl R4.Odd.zeroX
+adding thmDecl R4.Odd.inside
+adding thmDecl _private.Base.0.R4.Odd.sweep.match_1.eq_2
+adding thmDecl R4.Odd.east
+adding thmDecl Nonlinear.exact_rigid
+adding thmDecl Nonlinear.finite
+adding thmDecl Nonlinear.sharp
+adding defnDecl Compare.e
+adding inductDecl [Compare.Table]
+adding defnDecl Compare.Table._sizeOf_1
+adding defnDecl Compare.Table.G
+adding thmDecl Compare.out._proof_1
+adding defnDecl Compare.out
+adding thmDecl Compare.out.eq_1
+adding defnDecl Compare.Table.ctorIdx
+adding defnDecl Compare.Table.casesOn
+adding defnDecl Compare.Table.noConfusionType
+adding defnDecl Compare.Table.noConfusion
+adding thmDecl _private.Comparison.0.Compare.X_induction._unary
+adding thmDecl _private.Comparison.0.Compare.X_induction
+adding defnDecl Compare.Table._sizeOf_inst
+adding defnDecl Compare.Table.mk._flat_ctor
+adding defnDecl Compare.gap
+adding thmDecl Compare.flip._proof_1_2
+adding thmDecl Compare.shift._proof_1_4
+adding thmDecl Compare.field._simp_1_2
+adding thmDecl Compare.symm
+adding thmDecl Compare.Table.bottom
+adding thmDecl Compare.Table.start
+adding thmDecl Compare.flip._proof_1_1
+adding thmDecl Compare.flip
+adding thmDecl Compare.shift._proof_1_5
+adding thmDecl Compare.Table.next
+adding thmDecl Compare.shift._proof_1_2
+adding thmDecl Compare.shift._proof_1_3
+adding thmDecl Compare.shift
+adding thmDecl Compare.field
+adding thmDecl Compare.gap.eq_1
+adding defnDecl Compare.incoming
+adding thmDecl Compare.inward
+adding thmDecl Compare.cross
+adding defnDecl Compare.outward
+adding thmDecl Compare.rayOut
+adding thmDecl Compare.avg._proof_1
+adding defnDecl Compare.avg
+adding thmDecl Compare.rayStep
+adding thmDecl Compare.avg.eq_1
+adding thmDecl Compare.smooth
+adding thmDecl Compare.smoothOut
+adding defnDecl Compare.Table.mk.noConfusion
+adding thmDecl Compare.Table.mk.injEq
+adding thmDecl Compare.Table.mk.sizeOf_spec
+adding defnDecl Compare.Table.recOn
+adding thmDecl Compare.Table.mk.inj
+adding thmDecl Compare.smoothIn
+adding thmDecl R4.Binary.L.eq_1
+adding thmDecl Compare.smoothGap
+replaying Rigidity
+replaying Comparison
+replaying Combined
+replaying Closed
+replaying Prices
+replaying ExactOdd
+replaying Formula
+replaying OddSpec
+replaying Upper
+replaying Lower
+replaying Axes
+replaying Area
+replaying Base
+replaying Transfer
+replaying Nonlinear
+checked 434 declarations

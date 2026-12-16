@@ -1,0 +1,92 @@
+name = "r4"
+version = "0.1.0"
+defaultTargets = ["Combined", "Comparison", "AntRigidity"]
+
+[[lean_lib]]
+name = "R4"
+srcDir = "Lean/Core"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.24.0"
+
+[[lean_lib]]
+name = "Specification"
+srcDir = "Lean/Core"
+
+[[lean_lib]]
+name = "Bridge"
+srcDir = "Lean/Core"
+
+[[lean_lib]]
+name = "Solution"
+srcDir = "Lean/Core"
+
+[[lean_lib]]
+name = "Existence"
+srcDir = "Lean/Core"
+
+[[lean_lib]]
+name = "Nonlinear"
+srcDir = "Lean/Separated"
+
+[[lean_lib]]
+name = "Transfer"
+srcDir = "Lean/Separated"
+
+[[lean_lib]]
+name = "Base"
+srcDir = "Lean/Odd"
+
+[[lean_lib]]
+name = "Area"
+srcDir = "Lean/Odd"
+
+[[lean_lib]]
+name = "Axes"
+srcDir = "Lean/Odd"
+
+[[lean_lib]]
+name = "Lower"
+srcDir = "Lean/Odd"
+
+[[lean_lib]]
+name = "Upper"
+srcDir = "Lean/Odd"
+
+[[lean_lib]]
+name = "OddSpec"
+srcDir = "Lean/Odd"
+
+[[lean_lib]]
+name = "Formula"
+srcDir = "Lean/Odd"
+
+[[lean_lib]]
+name = "ExactOdd"
+srcDir = "Lean/Odd"
+
+[[lean_lib]]
+name = "Prices"
+srcDir = "Lean/Exact"
+
+[[lean_lib]]
+name = "Closed"
+srcDir = "Lean/Exact"
+
+[[lean_lib]]
+name = "Combined"
+srcDir = "Lean/Exact"
+
+[[lean_lib]]
+name = "Comparison"
+srcDir = "Lean/Exact"
+
+[[lean_lib]]
+name = "Rigidity"
+srcDir = "Lean/Separated"
+
+[[lean_lib]]
+name = "AntRigidity"
+srcDir = "Lean/Separated"
