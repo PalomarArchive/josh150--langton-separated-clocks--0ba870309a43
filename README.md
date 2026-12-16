@@ -34,6 +34,12 @@ AI agents generated the mathematics and Lean proofs under human direction. Codex
 - [Lean/Exact/](Lean/Exact/) combines both parities and compares the centered clocks.
 - [scripts/](scripts/) runs the checks. [verification/](verification/) contains the axiom audit, kernel replay and recorded log.
 
+## Companion software
+
+[StepBound](https://github.com/josh150/stepbound) (planned repository) is a Python command-line tool for exploring these clocks on finite register machines. Its 10×10 RRRLL ant example lets you compare a separated clock with a ranking whose pose score also depends on the current cell’s color. You can check both saved certificates using only Python’s standard library.
+
+The Lean proofs in this repository do not verify StepBound’s implementation or its certificate checker.
+
 ## Review map
 
 | Review question | Start here |
