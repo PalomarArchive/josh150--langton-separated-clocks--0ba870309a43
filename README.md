@@ -2,6 +2,8 @@
 
 **AI-assisted research draft · Unrefereed · 16 December 2026**
 
+**[How the Ant Remembers Home](paper/How-the-ant-remembers-home-expanded.pdf)** · Illustrated introduction, expanded edition (PDF, 15 pages)
+
 [Manuscript](paper/MANUSCRIPT.md) · [Sources and overlap with earlier work](paper/SOURCES.md) · [Verification log](verification/verification.log)
 
 How small can a clock be if it scores the ant's pose separately from the whole board? We require at least one unit of gain on every move staying in an $n$ by $n$ square, for every coloring and pose in a fixed arrival class. The board score can depend jointly on all cells.
