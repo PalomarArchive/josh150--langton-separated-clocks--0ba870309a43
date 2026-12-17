@@ -191,6 +191,25 @@ script checks the gains, field ranges and interactions of the LRR and
 LRLRR witnesses. The lower bounds establishing optimality are given in
 §6 of the manuscript.
 
+### Manual Palomar preflight
+
+The [Palomar preflight workflow](.github/workflows/palomar-preflight.yml)
+runs only on manual request. It calls Palomar’s full mechanical verifier
+with read-only repository access. It declares that the person running it is
+a responsible author or maintainer of the formalization. Run it only if
+that describes you.
+
+1. In GitHub, open **Actions → Palomar preflight → Run workflow**.
+2. Select `main`. Leave **commit** blank to check the selected branch’s tip
+   at dispatch, or enter a full 40-character Git SHA for a published commit
+   in this repository. Use the exact SHA intended for submission.
+3. Choose **Run workflow**. Check the run summary and report artifact for
+   the intended commit and a mechanical result of `status: pass`.
+
+Runs are public. The check does not submit, register or request editorial
+review. When updating the [pinned verifier](https://github.com/PalomarRegistry/PalomarSubmission/tree/371b10270cd842146ac1d535cfa756092da526ff),
+keep the workflow’s `uses` revision and `pipeline_commit` identical.
+
 ### Scope of verification
 
 Lean proves the growth estimate by compressing arbitrary fields, folding
