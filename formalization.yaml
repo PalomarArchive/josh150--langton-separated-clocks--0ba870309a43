@@ -83,19 +83,23 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["OpenAI Codex", "Anthropic Claude"]
-      framework: "Human-directed AI-assisted development"
+      models: ["Anthropic Claude Opus 5.5", "OpenAI GPT-6.3 Astra (Codex)", "Anthropic Claude Fable 5.2"]
+      framework: "Open-ended exploration in Wander followed by human-directed proof development"
       tool_setup: >-
-        Codex generated mathematical arguments, Lean proofs, the manuscript,
-        the module port and the Comparator interface. Claude contributed
-        reviews, checks, the cyclic criterion and counterexamples.
-        Exact historical model versions were not recorded.
-      prompting_notes: "Develop, challenge, refine and formalize claims about optimal clocks."
+        Josh Miller designed Wander. With no assigned task, Claude Opus 5.5
+        chose to study ants and observed unusually slow walks. Miller directed
+        the follow-up. GPT-6.3 Astra in Codex developed mathematical arguments,
+        Lean proofs, the manuscript, the module port and the Comparator interface.
+        Claude Fable 5.2 contributed reviews, checks, the cyclic criterion and
+        counterexamples. Model names reflect the principal recorded sessions.
+      prompting_notes: >-
+        Wander left the choice of research question to the agent. Follow-up
+        tasks asked the models to develop, challenge and formalize clock bounds.
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "Local Lean builds and remote model inference"
-  notes: "Josh Miller directed the work. See paper/SOURCES.md for roles and overlap."
+  notes: "See paper/SOURCES.md for the initial observation, follow-up roles and overlap."
 fidelity:
   divergences: >-
     The asymptotic result gives eventual two-sided bounds, without parity

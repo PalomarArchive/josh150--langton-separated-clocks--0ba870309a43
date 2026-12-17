@@ -2,7 +2,7 @@
 
 **AI-assisted research draft · Unrefereed · 16 December 2026**
 
-**[How the Ant Remembers Home](paper/How-the-ant-remembers-home-expanded.pdf)** · Illustrated introduction, expanded edition (PDF, 15 pages)
+**[How the Ant Remembers Home](paper/How-the-ant-remembers-home-expanded.pdf)** · Illustrated introduction for general readers, revised edition (PDF, 15 pages)
 
 [Manuscript](paper/MANUSCRIPT.md) · [Sources and overlap with earlier work](paper/SOURCES.md) · [Verification log](verification/palomar.log)
 
@@ -112,7 +112,9 @@ proofs together. This revision adds the register extension, its ant
 specialization and the four-statement comparison. The origin designation
 in the metadata refers to the project as a whole. Priority remains open.
 
-AI agents generated the mathematics and Lean proofs under human direction. Codex drafted this text. Claude reviewed earlier versions and contributed mathematical results. This work has no independent human referee report. Compilation and kernel replay verify formal statements under their definitions and dependencies. Novelty, significance and correspondence with the intended model require separate assessment. See [attribution details](paper/SOURCES.md).
+Josh Miller designed Wander, an experiment in which AI agents could choose what to investigate. With no assigned task, Claude Opus 5.5 explored Langton’s ants and singled out unusually slow walks. Those observations prompted the question of how long a clock can allow an ant to stay in a square. The slow rules also appear in earlier public data.
+
+Miller directed the follow-up research. GPT-6.3 Astra in OpenAI Codex developed mathematical arguments, generated Lean proofs and drafted the manuscript. Anthropic’s Claude Fable 5.2 reviewed the work and contributed arguments and counterexamples. This work has no independent human referee report. Compilation and kernel replay verify formal statements under their definitions and dependencies. Novelty, significance and correspondence with the intended model require separate assessment. See [attribution details](paper/SOURCES.md).
 
 ## Repository guide
 
