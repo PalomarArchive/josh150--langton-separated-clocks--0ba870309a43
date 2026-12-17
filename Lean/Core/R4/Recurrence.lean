@@ -1,4 +1,8 @@
-import R4.Fold
+module
+
+public import R4.Fold
+
+@[expose] public section
 noncomputable section
 namespace R4
 variable {m k : ℕ} {w : Word m} {vp : Bool} {R : ℝ}

@@ -1,6 +1,9 @@
-import Upper
-import Formula
+module
 
+public import Upper
+public import Formula
+
+@[expose] public section
 noncomputable section
 namespace R4.Odd
 open Finset Ant

@@ -1,5 +1,8 @@
-import Specification
+module
 
+public import Specification
+
+@[expose] public section
 noncomputable section
 namespace Ant
 open Finset

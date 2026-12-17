@@ -1,6 +1,9 @@
-import Nonlinear
-import Solution
+module
 
+public import Nonlinear
+public import Solution
+
+@[expose] public section
 /-! Transfer the four audited R4 statements. The component budget uses every
     pair of whole colorings, including for non-additive fields. -/
 noncomputable section
@@ -54,12 +57,12 @@ include hr hl
 theorem root_lower (v : Bool) :
     ENNReal.ofReal (Real.sqrt (1 + 2/(Ant.fraction w true * Ant.fraction w false))) ≤
       liminf (fun n : ℕ => optimum w v n ^ ((n:ℝ)⁻¹)) atTop := by
-  haveI : NeZero m := ⟨Nat.ne_of_gt (Nat.zero_lt_of_lt hr.choose.isLt)⟩
+  have : NeZero m := ⟨Nat.ne_of_gt (Nat.zero_lt_of_lt hr.choose.isLt)⟩
   simp only [same_optimum]
   exact auditedR4 w hr hl v
 
 theorem finite (v : Bool) (n : ℕ) : optimum w v n < ⊤ := by
-  haveI : NeZero m := ⟨Nat.ne_of_gt (Nat.zero_lt_of_lt hr.choose.isLt)⟩
+  have : NeZero m := ⟨Nat.ne_of_gt (Nat.zero_lt_of_lt hr.choose.isLt)⟩
   rw [same_optimum]
   exact auditedFinite w hr hl v n
 
@@ -68,7 +71,7 @@ theorem sharp :
     ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ ∀ (v : Bool) (n : ℕ), 6 ≤ n →
       a * (L ^ n / Real.sqrt n) ≤ (optimum w v n).toReal ∧
       (optimum w v n).toReal ≤ b * (L ^ n / Real.sqrt n) := by
-  haveI : NeZero m := ⟨Nat.ne_of_gt (Nat.zero_lt_of_lt hr.choose.isLt)⟩
+  have : NeZero m := ⟨Nat.ne_of_gt (Nat.zero_lt_of_lt hr.choose.isLt)⟩
   simp only [same_optimum]
   exact auditedSharp w hr hl
 
@@ -103,7 +106,7 @@ theorem binary_rigid {n : ℕ} (J : Head) (F : Field 2 n)
     rw [← sum_attach, attach_eq_univ, ← sum_add_distrib]
     apply sum_le_sum
     rintro ⟨⟨x,y⟩, h⟩ _
-    simp only [compress, dif_pos h]
+    simp only [compress, dite_eq_left h]
     exact LocalDrops.binary_gap F ⟨(x,y),h⟩ _
   have upper := (hr p).2
   change -F r + expand n (compress J G) p ≤ -F p at upper
@@ -140,6 +143,6 @@ theorem exact_rigid {word : Fin 2 → Bool} (hw : word 0 ≠ word 1)
         (((auditedExact word hw v k).2.2 _ _).mp ⟨C,ht,hh,le_refl (Ant.siteRange C n)⟩).1
       linarith only [le]
     · exact h p q
-  exact small.trans (add_le_add_left site _)
+  exact small.trans (add_le_add_right site _)
 
 end Nonlinear

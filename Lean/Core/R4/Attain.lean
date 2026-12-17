@@ -1,4 +1,8 @@
-import R4.Even
+module
+
+public import R4.Even
+
+@[expose] public section
 noncomputable section
 namespace R4.Binary
 open Sharp Finset

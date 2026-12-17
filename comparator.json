@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "AntSolution",
+  "theorem_names": [
+    "AntClock.growth",
+    "AntClock.binary",
+    "AntClock.registers",
+    "AntClock.rigidity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

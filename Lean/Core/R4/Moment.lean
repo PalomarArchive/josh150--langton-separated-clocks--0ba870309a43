@@ -1,4 +1,8 @@
-import R4.Paths
+module
+
+public import R4.Paths
+
+@[expose] public section
 noncomputable section
 namespace R4.Sharp
 variable {m : ℕ} {w : Word m} {v : Bool}

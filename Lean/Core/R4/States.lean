@@ -1,4 +1,8 @@
-import R4.Model
+module
+
+public import R4.Model
+
+@[expose] public section
 noncomputable section
 namespace R4
 open Finset

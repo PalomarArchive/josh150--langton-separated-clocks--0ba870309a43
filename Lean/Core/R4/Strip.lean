@@ -1,4 +1,8 @@
-import R4.Rate
+module
+
+public import R4.Rate
+
+@[expose] public section
 noncomputable section
 namespace R4
 variable {m k K : ℕ} {w : Word m} {vp : Bool} {b R : ℝ}

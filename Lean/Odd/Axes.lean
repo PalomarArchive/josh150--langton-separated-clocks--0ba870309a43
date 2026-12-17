@@ -1,5 +1,8 @@
-import Base
+module
 
+public import Base
+
+@[expose] public section
 noncomputable section
 namespace R4.Odd
 variable {w : Word 2} {v : Bool} {C : Clock 2} {k n : ℕ}

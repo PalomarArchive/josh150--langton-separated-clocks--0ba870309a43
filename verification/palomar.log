@@ -1,0 +1,81 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Building Specification
+Building R4/Model
+Building R4/States
+Building R4/Geometry
+Building R4/Fold
+Building R4/Recurrence
+Building R4/Rate
+Building R4/Strip
+Building R4/Exponential
+Building R4
+'R4.r4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Bridge
+Building Existence
+'R4.M_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building R4/Walk
+Building R4/Paths
+Building R4/Moment
+Building R4/Center
+Building R4/Sweep
+Building R4/Clock
+Building R4/Price
+Building R4/Sharp
+'R4.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building R4/Binary
+Building R4/Even
+Building R4/Attain
+Building R4/Faces
+Building Solution
+'auditedR4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'auditedFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'auditedSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'auditedExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Nonlinear
+Building Transfer
+Building Base
+Building Area
+Building Axes
+Building Lower
+Building Upper
+Building OddSpec
+Building Formula
+Building ExactOdd
+'R4.Odd.exactOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Prices
+Building Closed
+Building Combined
+'R4.Prices.evenClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R4.Prices.oddPrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonlinear.exact_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonlinear.odd_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonlinear.exact_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonlinear.exact_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Comparison
+Building Rigidity
+Building AntRigidity
+Building Registers
+Building AntSolution
+'Compare.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compare.field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compare.inward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compare.smoothOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compare.smoothIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compare.smoothGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.antCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heterogeneous.replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heterogeneous.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntRegisters.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntClock.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntClock.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntClock.registers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntClock.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for 39 targets in 43 modules.
+698880 legal turns passed, both component optima verified for sides 1..64, both classes.
+LRR 324 internal inequalities passed. Field range 4 head range 3
+LRLRR 2500 internal inequalities passed. Field range 4 head range 2

@@ -1,5 +1,8 @@
-import R4.Attain
+module
 
+public import R4.Attain
+
+@[expose] public section
 noncomputable section
 namespace R4.Odd
 open Finset

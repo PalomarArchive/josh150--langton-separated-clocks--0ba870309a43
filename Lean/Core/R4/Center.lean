@@ -1,4 +1,8 @@
-import R4.Moment
+module
+
+public import R4.Moment
+
+@[expose] public section
 noncomputable section
 namespace R4.Sharp
 variable {m : ℕ} {w : Word m} {v : Bool}

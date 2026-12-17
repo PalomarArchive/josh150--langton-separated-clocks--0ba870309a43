@@ -1,4 +1,8 @@
-import R4.Geometry
+module
+
+public import R4.Geometry
+
+@[expose] public section
 noncomputable section
 namespace R4
 variable {m n k : ℕ} {w : Word m} {vp : Bool} {C : Clock m}

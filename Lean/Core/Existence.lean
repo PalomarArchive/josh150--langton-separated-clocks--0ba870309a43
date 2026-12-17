@@ -1,5 +1,8 @@
-import Bridge
+module
 
+public import Bridge
+
+@[expose] public section
 /- A deliberately simple feasible clock. It puts the entire reset on one
    through phase at each site. No optimality is claimed for this witness. -/
 noncomputable section
@@ -13,10 +16,10 @@ theorem reset (a i : Fin m) :
     (slot a (finRotate m i) : ℝ) - slot a i = 1 - (if i = a then (m:ℝ) else 0) := by
   rw [← Ant.phase, sub_eq_sub_iff_add_eq_add]
   by_cases h : i = a
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact_mod_cast (show slot a (Ant.successor i) + m = 1 + slot a i by
       unfold slot Ant.successor; split_ifs <;> simp_all <;> omega)
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact_mod_cast (show slot a (Ant.successor i) + 0 = 1 + slot a i by
       unfold slot Ant.successor; split_ifs <;> simp_all <;> omega)
 
@@ -32,16 +35,16 @@ theorem throughGain (v : Bool) (a : Bool → Fin m) (x y u t : ℤ) (h : Bool)
       3 * m * base m ^ level x y := by
   cases h
   · have he : level u t + 1 = level x y := by simp [step] at stepOk; unfold level; omega
-    simp only [witness, Bool.false_eq_true, if_false]; rw [he,pow_succ]; unfold base; ring
+    simp only [witness, Bool.false_eq_true, ite_false]; rw [he,pow_succ]; unfold base; ring
   · have he : level u t = level x y + 1 := by simp [step] at stepOk; unfold level; omega
-    simp only [witness, if_true, he, pow_succ,base]; ring
+    simp only [witness, ite_true, he, pow_succ,base]; ring
 
 theorem reversalGain (v : Bool) (a : Bool → Fin m) (x y u t : ℤ) (h : Bool)
     (stepOk : u+t = x+y+step (!h)) (_hi : 0 ≤ x+y) (hu : 0 ≤ u+t) :
     -(2 * base m ^ level x y) ≤
       (witness v a).J u t (!h) - (witness v a).J x y h := by
   cases h
-  · simp only [witness, Bool.not_false, Bool.false_eq_true, if_false, if_true, base]; apply le_trans (b := 0)
+  · simp only [witness, Bool.not_false, Bool.false_eq_true, ite_false, ite_true, base]; apply le_trans (b := 0)
     · exact neg_nonpos.mpr (by positivity)
     · rw [sub_neg_eq_add]; positivity
   · have he : level u t + 1 = level x y := by simp [step] at stepOk; unfold level; omega
@@ -66,14 +69,14 @@ theorem works (v : Bool) (a : Bool → Fin m) (ha : ∀ s, w (a s) = s) (n : ℕ
   have ht : 0 ≤ u+t := add_nonneg hu.1 hu.2.2.1
   have hz : 1 ≤ base m ^ level x y := one_le_pow₀ (by unfold base; simp)
   by_cases e : w i = vert v x y
-  · have eg : g = h := if_pos e
+  · have eg : g = h := ite_eq_left e
     rw [eg] at hd ⊢
     rw [throughGain v a x y u t h hd hx ht]
     split <;> nlinarith [(show 0 ≤ (m:ℝ) * base m ^ level x y by unfold base; positivity)]
-  · have eg : g = !h := if_neg e
+  · have eg : g = !h := ite_eq_right e
     have ne : i ≠ a (vert v x y) := fun he => e (he ▸ ha _)
     rw [eg] at hd ⊢
-    rw [if_neg ne]
+    rw [ite_eq_right ne]
     linarith [reversalGain v a x y u t h hd hx ht]
 
 -- A finite bound even for arbitrary real tables, without enumerating fields.

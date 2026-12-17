@@ -1,6 +1,9 @@
-import R4.Rate
-import Mathlib.Data.Nat.Choose.Central
+module
 
+public import R4.Rate
+public import Mathlib.Data.Nat.Choose.Central
+
+@[expose] public section
 noncomputable section
 namespace R4.Sharp
 -- Simple walks, counted without normalizing by 2^h.

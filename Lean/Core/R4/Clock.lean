@@ -1,5 +1,9 @@
-import R4.Sweep
-import Existence
+module
+
+public import R4.Sweep
+public import Existence
+
+@[expose] public section
 noncomputable section
 namespace R4.Sharp
 open Finset
@@ -19,10 +23,10 @@ theorem tab_step (hw : Mixed w) (l : Bool) (i : Fin m) :
       (if w a = l then (1:ℝ) else 0) - (if i = a then if w i = l then (m:ℝ) else 0 else 0) := by
     by_cases ha : i = a
     · subst a
-      by_cases hl : w i = l <;> simp [hl, reset]
-    · by_cases hl : w a = l <;> simp [hl, reset,ha]
+      by_cases hl : w i = l <;> simp [-finRotate_apply, hl, reset]
+    · by_cases hl : w a = l <;> simp [-finRotate_apply, hl, reset,ha]
   simp_rw [e]
-  rw [sum_sub_distrib,sum_ite_eq,if_pos (mem_univ _),sub_div]
+  rw [sum_sub_distrib,sum_ite_eq,ite_eq_left (mem_univ _),sub_div]
   split <;> simp [hm.ne']
 
 theorem tab_bound (hw : Mixed w) (l : Bool) (i : Fin m) :
@@ -64,7 +68,7 @@ theorem line_step (w : Word m) (v : Bool) (k : ℕ) (x : ℤ) (j : ℕ) (g : Boo
   · subst g
     rw [← nextCoord]; simp [line,east]
   · have he : g = !s := by cases g <;> cases s <;> simp_all
-    rw [if_neg h, he]
+    rw [ite_eq_right h, he]
     cases i with
     | zero =>
       have e : coord k 0 s + step (!s) = coord k 0 (!s) :=
@@ -112,7 +116,7 @@ theorem good (hw : Mixed w) (v : Bool) (k n : ℕ) : Valid w v n (clock w v k) :
   have hp : 0 ≤ D w v (idx k x) (idx k y) :=
     by linarith [d_one hw v (idx k x) (idx k y)]
   cases ha : vert v x y
-  · simp only [Bool.false_eq_true,if_false,flipY,ha,Bool.not_false,if_true,line_step]
+  · simp only [Bool.false_eq_true,ite_false,flipY,ha,Bool.not_false,ite_true,line_step]
     rw [symD w v (idx k y) (idx k x)]
     unfold line
     have e := payment false (side k y) (side k x) h (w i) _ hp
@@ -121,7 +125,7 @@ theorem good (hw : Mixed w) (v : Bool) (k n : ℕ) : Valid w v n (clock w v k) :
     rw [← hl] at e
     dsimp only at e
     linarith only [e,hs]
-  · simp only [if_true,flipX,ha,Bool.not_true,Bool.false_eq_true,if_false,line_step]
+  · simp only [ite_true,flipX,ha,Bool.not_true,Bool.false_eq_true,ite_false,line_step]
     unfold line
     rw [symD w v (idx k y) (idx k x)]
     have e := payment true (side k x) (side k y) h (w i) _ hp

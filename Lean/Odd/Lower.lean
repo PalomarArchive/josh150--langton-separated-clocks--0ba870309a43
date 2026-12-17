@@ -1,6 +1,9 @@
-import Area
-import Axes
+module
 
+public import Area
+public import Axes
+
+@[expose] public section
 noncomputable section
 namespace R4.Odd
 open Finset

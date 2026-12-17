@@ -1,7 +1,10 @@
-import R4.States
-import R4.Exponential
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+module
 
+public import R4.States
+public import R4.Exponential
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+
+@[expose] public section
 /-! R4 for additive clocks with real coefficients on square boards. -/
 noncomputable section
 namespace R4

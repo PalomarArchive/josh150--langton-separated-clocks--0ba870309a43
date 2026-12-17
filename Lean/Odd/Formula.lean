@@ -1,6 +1,9 @@
-import OddSpec
-import Lower
+module
 
+public import OddSpec
+public import Lower
+
+@[expose] public section
 noncomputable section
 namespace R4.Odd
 open Finset Ant

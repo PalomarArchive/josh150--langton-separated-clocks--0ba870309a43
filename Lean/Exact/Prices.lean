@@ -1,5 +1,9 @@
-import Upper
-import R4.Faces
+module
+
+public import Upper
+public import R4.Faces
+
+@[expose] public section
 noncomputable section
 namespace R4.Prices
 open Finset
@@ -55,7 +59,7 @@ theorem evenD (hw : w 0 ≠ w 1) (v : Bool) (i j : ℕ) :
     | succ a ih => rw [Binary.east2 hw,z,ih,Nat.cast_succ]; ring
   have h := extend (Sharp.X w v) (fun a b => (D (a+1) (b+1) - D a b)/2)
     (Binary.east2 hw v)
-    (by intro a b; dsimp; linarith only [recD (a+1) (b+1),recD a b])
+    (by intro a b; linarith only [recD (a+1) (b+1),recD a b])
     (by intro a; simp [A,z,t]; ring)
     (by intro a; simp [A,z,t]; ring) i j
   change A _ _ _ = _ at h

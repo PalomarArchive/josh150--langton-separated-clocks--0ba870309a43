@@ -1,6 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import Mathlib.Data.Int.Interval
+module
 
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Data.Int.Interval
+
+@[expose] public section
 /- Four explicit headings, a local transition table, and all score differences.
    No imports from the solution. -/
 noncomputable section

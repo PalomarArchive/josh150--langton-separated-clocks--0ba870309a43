@@ -1,7 +1,10 @@
-import Closed
-import Transfer
-import ExactOdd
+module
 
+public import Closed
+public import Transfer
+public import ExactOdd
+
+@[expose] public section
 noncomputable section
 namespace Nonlinear
 open Finset
@@ -55,7 +58,7 @@ theorem odd_rigid {word : Fin 2 → Bool} (hw : word 0 ≠ word 1)
       unfold B at le
       linarith only [le]
     · exact h p q
-  exact small.trans (add_le_add_left site _)
+  exact small.trans (add_le_add_right site _)
 
 #print axioms R4.Prices.evenClosed
 #print axioms R4.Prices.oddPrices

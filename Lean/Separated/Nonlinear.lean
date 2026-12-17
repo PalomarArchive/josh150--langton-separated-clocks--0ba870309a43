@@ -1,6 +1,9 @@
-import Specification
-import Mathlib.Tactic.Linarith
+module
 
+public import Specification
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 /-! Local lower bounds for differences of a function on a finite product.
     The construction is independent of any ant rule or geometry. -/
 noncomputable section
@@ -10,12 +13,12 @@ namespace LocalDrops
 
 variable {A B : Type} [Fintype A] [DecidableEq A] [Fintype B] [Nonempty B]
 
-private theorem least {X : Type} [Fintype X] [Nonempty X] (f : X → ℝ) :
+theorem least {X : Type} [Fintype X] [Nonempty X] (f : X → ℝ) :
     ∃ t : X, ∀ x : X, f t ≤ f x := by
   obtain ⟨t, _, ht⟩ := exists_min_image univ f univ_nonempty
   exact ⟨t, fun x => ht x (mem_univ _)⟩
 
-private def low {X : Type} [Fintype X] [Nonempty X] (f : X → ℝ) : ℝ :=
+def low {X : Type} [Fintype X] [Nonempty X] (f : X → ℝ) : ℝ :=
   f (Classical.choose (least f))
 
 private theorem low_le {X : Type} [Fintype X] [Nonempty X] (f : X → ℝ) (x : X) :
@@ -79,7 +82,7 @@ theorem sandwich :
   obtain ⟨q, hq⟩ := least F
   refine ⟨q, fun p => ⟨le_add_of_nonneg_right (sum_nonneg fun z _ => nonneg F z (p z)), ?_⟩⟩
   obtain ⟨r, hr⟩ := descend F univ p
-  exact (add_le_add_right (hq r) _).trans hr
+  exact (add_le_add_left (hq r) _).trans hr
 
 
 /-- For binary slices the drop of the other phase is the rise of this phase. -/
@@ -171,7 +174,7 @@ theorem compress_legal [NeZero m] (hf : legal w v n J F) :
     dsimp only [t,e]
     linarith only [a ht]
   have a := LocalDrops.transfer F z i (successor i) _ step
-  simp only [compress, dif_pos h]
+  simp only [compress, dite_eq_left h]
   dsimp only [z] at a
   linarith only [a]
 
@@ -183,7 +186,7 @@ theorem compress_bounds [NeZero m] (J : Head) (F : Field m n) :
   have eq : expand n (compress J F) p = ∑ z, LocalDrops.table F z (p z) := by
     apply sum_congr rfl
     rintro ⟨⟨x,y⟩, h⟩ _
-    simp only [compress, dif_pos h]
+    simp only [compress, dite_eq_left h]
   rw [eq]
   exact ⟨by linarith only [(hq p).1], (hq p).2⟩
 

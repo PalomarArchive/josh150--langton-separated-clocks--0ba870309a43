@@ -1,4 +1,8 @@
-import R4.Strip
+module
+
+public import R4.Strip
+
+@[expose] public section
 noncomputable section
 namespace R4
 open Filter

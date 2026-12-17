@@ -1,4 +1,8 @@
-import Area
+module
+
+public import Area
+
+@[expose] public section
 noncomputable section
 namespace R4.Odd
 open Finset
@@ -53,21 +57,21 @@ theorem move (k : ℕ) (x : ℤ) (j : ℕ) (g : Bool) :
       cases g <;> simp [sign,step] at * <;> omega
     have c : rad k (x+step g) = rad k x + 1 := by
       cases g <;> simp [sign,step,rad] at * <;> omega
-    rw [if_pos b,if_pos a,c,advance,sub_zero]
-  rw [if_neg a]
+    rw [ite_eq_left b,ite_eq_left a,c,advance,sub_zero]
+  rw [ite_eq_right a]
   by_cases b : rad k x = 0
   · have c : rad k (x+step g) = 1 := by
       cases g <;> simp [step,rad] at * <;> omega
     have d : g = sign k (x + step g) := by
       cases g <;> simp [sign,step,rad] at * <;> omega
-    rw [if_pos d,c,b,advance 0,seam,sub_zero]
+    rw [ite_eq_left d,c,b,advance 0,seam,sub_zero]
   have c : rad k x = rad k (x+step g) + 1 := by
     cases g <;> simp [sign,step,rad] at * <;> omega
   have d : g ≠ sign k (x+step g) ∨ rad k (x+step g) = 0 := by
     cases g <;> simp [sign,step,rad] at * <;> omega
   rw [c,advance]
   rcases d with d|d
-  · rw [if_neg d]; ring
+  · rw [ite_eq_right d]; ring
   · rw [d,seam]; split <;> ring
 
 def tick (w : Word 2) (v : Bool) (k : ℕ) : Clock 2 where
@@ -84,7 +88,7 @@ theorem gains (hw : w 0 ≠ w 1) (v : Bool) (k n : ℕ) : Valid w v n (tick w v 
   have hp := widthPos (rad k x) (rad k y)
   have eq : width (rad k x) (rad k y) = 2*(1+Z (rad k x) (rad k y)+Z (rad k y) (rad k x)) := rfl
   cases ha : vert v x y
-  · simp only [Bool.false_eq_true,if_false,Sharp.flipY,ha,Bool.not_false,if_true,move]
+  · simp only [Bool.false_eq_true,ite_false,Sharp.flipY,ha,Bool.not_false,ite_true,move]
     rw [swap (rad k y) (rad k x)]
     unfold ray
     have e := Sharp.payment false (sign k y) (sign k x) h (w i) _ hp
@@ -93,7 +97,7 @@ theorem gains (hw : w 0 ≠ w 1) (v : Bool) (k n : ℕ) : Valid w v n (tick w v 
     rw [← hl] at e
     dsimp only at e
     linarith only [e,eq]
-  · simp only [if_true,Sharp.flipX,ha,Bool.not_true,Bool.false_eq_true,if_false,move]
+  · simp only [ite_true,Sharp.flipX,ha,Bool.not_true,Bool.false_eq_true,ite_false,move]
     unfold ray
     rw [swap (rad k y) (rad k x)]
     have e := Sharp.payment true (sign k x) (sign k y) h (w i) _ hp

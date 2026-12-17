@@ -1,5 +1,9 @@
-import Rigidity
-import Bridge
+module
+
+public import Rigidity
+public import Bridge
+
+@[expose] public section
 noncomputable section
 open Finset Function Ant
 namespace Rigidity
@@ -50,7 +54,7 @@ theorem constantCycle (f : Fin m → ℝ) (h : ∀ i, f i ≤ f (successor i)) (
   | zero => rfl
   | succ k ih =>
     have p := aux ⟨k,by omega⟩
-    simp only [successor,dif_pos hk] at p
+    simp only [successor,dite_eq_left hk] at p
     exact p.symm.trans (ih (by omega))
 
 theorem exactForced {G : Graph (Fin m)} (he : exactSite G) : forced G := by
@@ -112,12 +116,12 @@ theorem forcedExact (hm : 2 ≤ m) (w : Fin m → Bool) (v : Bool) (J : Nonlinea
         obtain ⟨_,d,_,_,rfl⟩ := hx
         exact mem_image.mpr ⟨d,by cases d <;> simp [dirs],rfl⟩
       have le : x ≤ r := highr x mem
-      simp only [f,ite_true,if_neg ti]
+      simp only [f,ite_true,ite_eq_right ti]
       unfold δ; linarith
-    simp only [f,if_neg e]
+    simp only [f,ite_eq_right e]
     split <;> linarith
   have eq : f t - f i = low G t - low G i := fixed f valid i t
-  simp only [f,ite_true,if_neg ti] at eq
+  simp only [f,ite_true,ite_eq_right ti] at eq
   linarith
 
 theorem cyclic (hm : 2 ≤ m) (w : Fin m → Bool) (v : Bool) (J : Nonlinear.Head)

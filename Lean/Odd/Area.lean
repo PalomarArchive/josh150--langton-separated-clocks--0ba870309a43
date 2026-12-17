@@ -1,5 +1,8 @@
-import Base
+module
 
+public import Base
+
+@[expose] public section
 noncomputable section
 namespace R4.Odd
 open Finset

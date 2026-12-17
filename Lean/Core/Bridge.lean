@@ -1,6 +1,9 @@
-import Specification
-import R4
+module
 
+public import Specification
+public import R4
+
+@[expose] public section
 noncomputable section
 namespace Ant
 open R4 Compass

@@ -1,0 +1,113 @@
+version: "v0.4"
+project:
+  name: "Optimal separated clocks for cyclic Langton ants"
+  description: >-
+    A separated clock adds a score of the ant's pose to an arbitrary score of
+    the whole board. Every internal move must increase the sum by at least one
+    for every coloring. For a fixed mixed cyclic word with turn frequencies p
+    and q, we prove that the least possible range on an n by n square has order
+    (1 + 2/(pq))^(n/2) divided by the square root of n. For RL and LR we give
+    exact simultaneous pose and board budgets for every positive side.
+    We also show why local tables suffice for single-register rules with
+    different finite alphabets, and characterize when every minimizing field
+    is additive for product constraints with a common alphabet.
+  authors: ["Josh Miller"]
+  responsible_maintainers: ["Josh Miller"]
+  license: MIT
+classification:
+  arxiv: ["math.DS", "nlin.CG"]
+  msc2020: ["37B15", "68Q80"]
+sources:
+  - title: "Optimal separated clocks for cyclic Langton ants"
+    type: original-proof
+    relationship: other
+    location: "paper/MANUSCRIPT.md, sections 2–4 and 6, in this repository"
+    note: >-
+      The manuscript and formalization were developed together. The general
+      mixed-word estimate, exact simultaneous budgets and product rigidity
+      criterion are the principal claims. No priority is claimed for the
+      classical order barrier or for the local clock construction.
+  - title: "An Ant on the Clock: Exponential Escape Bounds for Langton’s Ant"
+    authors: ["Hao Ke"]
+    type: preprint
+    location: "https://www.kehao.me/papers/langtons-ant-clock/paper-v0.4.1.pdf"
+    relationship: background
+    note: "Exponential escape clocks, version 0.4.1."
+  - title: "Maximal Separated Phase Clocks and Spatial Charges for Cyclic Langton Ants"
+    authors: ["Hao Ke"]
+    type: preprint
+    id: "https://doi.org/10.5281/zenodo.23844710"
+    relationship: background
+    note: "Lemma 2.1 treats constant increments on the plane."
+  - title: "langton-two-black, SquareClockBarrier and SquareTimeClock"
+    authors: ["imfinn"]
+    type: formalization
+    location: "https://github.com/imfinn/langton-two-black/tree/09b7576aaf16819cc0595cb70ded8d3bd8789a4c/positive_speed/Langton"
+    relationship: background
+    note: "Classical order barrier and centered clock. See paper/SOURCES.md for the overlap."
+related_formalizations:
+  - id: "https://github.com/imfinn/langton-two-black/commit/09b7576aaf16819cc0595cb70ded8d3bd8789a4c"
+    relationship: other
+    note: "The binary order barrier with an arbitrary board term was already formalized here."
+status:
+  scope: >-
+    All starts within a fixed arrival parity class, all colorings and all
+    internal moves. Bounds on clock range do not give a matching lower bound
+    on escape time. The register reduction and its ant specialization are
+    proved in Lean. The rigidity equivalence uses a common finite alphabet.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI Codex", "Anthropic Claude"]
+      framework: "Human-directed AI-assisted development"
+      tool_setup: >-
+        Codex generated mathematical arguments, Lean proofs, the manuscript,
+        the module port and the Comparator interface. Claude contributed
+        reviews, checks, the cyclic criterion and counterexamples.
+        Exact historical model versions were not recorded.
+      prompting_notes: "Develop, challenge, refine and formalize claims about optimal clocks."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Local Lean builds and remote model inference"
+  notes: "Josh Miller directed the work. See paper/SOURCES.md for roles and overlap."
+fidelity:
+  divergences: >-
+    The asymptotic result gives eventual two-sided bounds, without parity
+    limits. The formal proof uses reflected inequalities in places where the
+    manuscript uses face weights. The example optimality arguments and the
+    correspondence with the earlier implementation are outside the compared claims.
+review:
+  status: "Self-assessed, unrefereed"
+  reviewers: []
+  notes: >-
+    AI-assisted adversarial review and local machine checks. No independent
+    human referee report. The four holes in Challenge are intentional and
+    excluded from the proof counts. AntSolution supplies the proofs.
+alignment:
+  namespace: AntClock
+  statements:
+    - source: "Section 3"
+      lean: AntClock.growth
+      module: AntSolution
+      status: proved
+      note: "Finiteness at every size and uniform bounds for n at least six."
+    - source: "Section 4"
+      lean: AntClock.binary
+      module: AntSolution
+      status: proved
+      note: "One statement covers odd and even positive sides."
+    - source: "Section 2, extension to heterogeneous registers"
+      lean: AntClock.registers
+      module: AntSolution
+      status: proved
+      note: "A fixed control score and unrestricted background assignments."
+    - source: "Sections 2 and 6"
+      lean: AntClock.rigidity
+      module: AntSolution
+      status: proved
+      note: "Attainment, lower bound and necessary and sufficient conditions for additivity."
+acknowledgements: "Lean, Mathlib, the Comparator developers, Hao Ke and imfinn."

@@ -1,4 +1,8 @@
-import R4.Clock
+module
+
+public import R4.Clock
+
+@[expose] public section
 noncomputable section
 namespace R4.Sharp
 open Finset

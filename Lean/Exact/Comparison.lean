@@ -1,4 +1,8 @@
-import ExactOdd
+module
+
+public import ExactOdd
+
+@[expose] public section
 /- Independent restatement of the table equations from imfinn/langton-two-black,
    positive_speed/Langton/SquareTimeClock.lean, revision 55d4e6d.
    Real-valued equations, after casting the integer table. -/
@@ -70,7 +74,7 @@ theorem field (a b : ℕ) : gap T a b = width a b / 2 := by
       have g := shift T b (a+1)
       unfold out at h g
       rw [symm (b+1) (a+1)] at g
-      simp only [gap,Nat.succ_ne_zero,or_self,if_false,width]
+      simp only [gap,Nat.succ_ne_zero,or_self,ite_false,width]
       linarith only [h,g]
 end Compare
 

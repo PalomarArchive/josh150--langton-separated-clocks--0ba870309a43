@@ -1,4 +1,8 @@
-import Nonlinear
+module
+
+public import Nonlinear
+
+@[expose] public section
 /- Product difference constraints, after the fixed-head criterion proposed in
    the third AI review. This version allows arbitrary local directed graphs.
    Parallel arcs, real weights and missing arcs are allowed. -/
@@ -87,7 +91,7 @@ def base (E : A → Graph B) (z : A) := low (E z)
 theorem sandwich (hF : legal E F) :
     ∃ q, ∀ p, F q + total (base E) p ≤ F p := by
   obtain ⟨q,h⟩ := LocalDrops.sandwich F
-  refine ⟨q,fun p => le_trans (add_le_add_left (sum_le_sum ?_) _) (h p).2⟩
+  refine ⟨q,fun p => le_trans (add_le_add_right (sum_le_sum ?_) _) (h p).2⟩
   intro z _
   apply lower (f := LocalDrops.table F z)
   refine ⟨?_,LocalDrops.nonneg F z⟩
@@ -151,7 +155,7 @@ theorem splitOff (u : A) (hF : legal E F) (h : ∀ z, z ≠ u → forced (E z)) 
   let f := fun z i => base E z i + if z = u then R (fun _ => i) else 0
   refine ⟨0,f,fun p => ?_⟩
   have r := same univ p (fun _ => p u) rfl (by simp)
-  simp only [total,f,sum_add_distrib,sum_ite_eq',mem_univ,if_true,zero_add]
+  simp only [total,f,sum_add_distrib,sum_ite_eq',mem_univ,ite_true,zero_add]
   unfold R total at *
   linarith only [r]
 
@@ -181,7 +185,7 @@ theorem variation {G : Graph B} (h : ¬ forced G) :
     ∃ t : B → ℝ, ok G (fun i => low G i + t i) ∧ (∀ i, 0 ≤ t i) ∧
       (∃ a, t a = 0) ∧ (∃ b, 0 < t b) := by
   unfold forced at h
-  push_neg at h
+  push Not at h
   obtain ⟨f,hf,i,j,neq⟩ := h
   let r := fun k => f k - low G k
   obtain ⟨a,_,ha⟩ := exists_min_image univ r univ_nonempty
@@ -205,7 +209,7 @@ theorem nonlinear (h : ∀ a, feasible (E a)) {z u : A} (ne : z ≠ u)
     have e : high (E z) a ≤ low (E z) a := ((bounds (h z)).2 a).2
     exact sub_eq_zero.mpr (le_antisymm e ((bounds (h z)).2 a).1)
   unfold pinned at hz
-  push_neg at hz
+  push Not at hz
   obtain ⟨b,hb⟩ := hz
   have sb : 0 < s b := sub_pos.mpr (lt_of_le_of_ne ((bounds (h z)).2 b).1 hb)
   obtain ⟨t,ht,tn,⟨c,tc⟩,⟨d,td⟩⟩ := variation hu
@@ -251,7 +255,7 @@ theorem criterion (h : ∀ z, feasible (E z)) :
   · intro all
     by_cases hp : ∀ z, pinned (E z)
     · exact Or.inl hp
-    push_neg at hp
+    push Not at hp
     obtain ⟨z,hz⟩ := hp
     have only (u) (hu : ¬ forced (E u)) : z = u := by
       by_contra neq
@@ -262,7 +266,7 @@ theorem criterion (h : ∀ z, feasible (E z)) :
     · exact pin hf hb hp
     by_cases hp : ∀ z, pinned (E z)
     · exact pin hf hb hp
-    push_neg at hp
+    push Not at hp
     obtain ⟨z,hz⟩ := hp
     have nz : ¬ forced (E z) := by
       intro f

@@ -1,6 +1,9 @@
-import R4.Sharp
-import R4.Faces
+module
 
+public import R4.Sharp
+public import R4.Faces
+
+@[expose] public section
 theorem auditedR4 : Ant.Claim := by
   intro m w hr hl v
   have mixed : ∀ l, ∃ i, w i = l := by intro l; cases l <;> assumption

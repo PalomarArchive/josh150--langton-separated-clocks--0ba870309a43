@@ -1,4 +1,8 @@
-import R4.Recurrence
+module
+
+public import R4.Recurrence
+
+@[expose] public section
 noncomputable section
 namespace R4
 variable {m : ℕ} {w : Word m}
@@ -35,7 +39,7 @@ theorem relation (hw : Mixed w) (s : Bool) :
   have hp := hw.pos true
   have hq := hw.pos false
   have ha : freq w true + freq w false = 1 := hw.add true
-  cases s <;> simp only [amp, Bool.not_false, Bool.not_true, Bool.false_eq_true, if_false, if_true]
+  cases s <;> simp only [amp, Bool.not_false, Bool.not_true, Bool.false_eq_true, ite_false, ite_true]
   · rw [show 2 * freq w false * rate w * rate w = 2 * freq w false * rate w ^ 2 by ring]
     rw [rate_sq hw]
     field_simp

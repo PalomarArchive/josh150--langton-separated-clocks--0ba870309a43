@@ -1,4 +1,8 @@
-import R4.Price
+module
+
+public import R4.Price
+
+@[expose] public section
 noncomputable section
 namespace R4.Binary
 open Finset Sharp

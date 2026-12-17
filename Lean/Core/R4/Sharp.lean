@@ -1,5 +1,8 @@
-import R4.Price
+module
 
+public import R4.Price
+
+@[expose] public section
 /-! Two-sided bounds with fixed positive constants for every n ≥ 6. -/
 noncomputable section
 namespace R4

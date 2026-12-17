@@ -1,6 +1,9 @@
-import Prices
-import Formula
+module
 
+public import Prices
+public import Formula
+
+@[expose] public section
 noncomputable section
 namespace R4.Prices
 open Ant

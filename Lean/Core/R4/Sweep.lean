@@ -1,4 +1,8 @@
-import R4.Center
+module
+
+public import R4.Center
+
+@[expose] public section
 noncomputable section
 namespace R4.Sharp
 open Finset
