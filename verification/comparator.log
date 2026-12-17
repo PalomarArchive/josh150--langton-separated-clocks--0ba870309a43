@@ -1,10 +1,10 @@
-Local Debian 13 arm64 Lima VM, fresh project, upstream Mathlib cache.
+Local Debian 13 arm64 Lima VM, 49 input hashes matched, previously built project.
 Command: ./scripts/check-palomar.sh
 Lean (version 4.37.0, aarch64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
 bubblewrap 0.12.0
 Resolving dependencies
 Building Challenge
-⚠ [4215/4217] Built Challenge (709ms)
+⚠ [4215/4217] Replayed Challenge
 warning: Challenge.lean:172:8: declaration uses `sorry`
 warning: Challenge.lean:182:8: declaration uses `sorry`
 warning: Challenge.lean:196:8: declaration uses `sorry`
@@ -12,61 +12,26 @@ warning: Challenge.lean:209:8: declaration uses `sorry`
 Build completed successfully (4217 jobs).
 Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, AntClock.growth, AntClock.binary, AntClock.registers, AntClock.rigidity, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
 Building AntSolution
-✔ [4241/4323] Built Specification (498ms)
-✔ [4243/4323] Built R4.Model (527ms)
-✔ [4245/4323] Built OddSpec (398ms)
-✔ [4246/4323] Built R4.States (497ms)
-✔ [4249/4323] Built Nonlinear (734ms)
-✔ [4251/4323] Built Rigidity (650ms)
-✔ [4253/4323] Built R4.Geometry (1.5s)
-✔ [4255/4323] Built Registers (492ms)
-✔ [4257/4323] Built R4.Fold (809ms)
-✔ [4259/4323] Built R4.Recurrence (457ms)
-✔ [4261/4323] Built R4.Rate (515ms)
-✔ [4263/4323] Built R4.Walk (624ms)
-✔ [4265/4323] Built R4.Strip (1.1s)
-✔ [4267/4323] Built R4.Paths (550ms)
-✔ [4269/4323] Built R4.Exponential (551ms)
-✔ [4271/4323] Built R4.Moment (846ms)
-ℹ [4273/4323] Built R4 (442ms)
+ℹ [4269/4323] Replayed R4
 info: Lean/Core/R4.lean:56:0: 'R4.r4' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [4275/4323] Built R4.Center (653ms)
-✔ [4277/4323] Built Bridge (729ms)
-✔ [4279/4323] Built R4.Sweep (875ms)
-ℹ [4281/4323] Built Existence (802ms)
+ℹ [4273/4323] Replayed Existence
 info: Lean/Core/Existence.lean:118:0: 'R4.M_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [4283/4323] Built R4.Clock (615ms)
-✔ [4285/4323] Built R4.Price (479ms)
-ℹ [4287/4323] Built R4.Sharp (571ms)
+ℹ [4305/4323] Replayed R4.Sharp
 info: Lean/Core/R4/Sharp.lean:121:0: 'R4.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [4289/4323] Built R4.Binary (1.4s)
-✔ [4291/4323] Built R4.Even (547ms)
-✔ [4293/4323] Built R4.Attain (542ms)
-✔ [4295/4323] Built Base (483ms)
-✔ [4297/4323] Built R4.Faces (1.1s)
-✔ [4299/4323] Built Area (716ms)
-✔ [4301/4323] Built Axes (974ms)
-ℹ [4303/4323] Built Solution (458ms)
+ℹ [4307/4323] Replayed Solution
 info: Lean/Core/Solution.lean:13:0: 'auditedR4' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Lean/Core/Solution.lean:21:0: 'auditedFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Lean/Core/Solution.lean:29:0: 'auditedSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Lean/Core/Solution.lean:82:0: 'auditedExact' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [4305/4323] Built Transfer (988ms)
-✔ [4307/4323] Built Lower (1.1s)
-✔ [4309/4323] Built Upper (1.5s)
-✔ [4311/4323] Built Formula (707ms)
-✔ [4313/4323] Built Prices (678ms)
-✔ [4315/4323] Built Closed (393ms)
-ℹ [4317/4323] Built ExactOdd (509ms)
+ℹ [4311/4323] Replayed ExactOdd
 info: Lean/Odd/ExactOdd.lean:90:0: 'R4.Odd.exactOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [4319/4323] Built Combined (589ms)
+ℹ [4313/4323] Replayed Combined
 info: Lean/Exact/Combined.lean:63:0: 'R4.Prices.evenClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Lean/Exact/Combined.lean:64:0: 'R4.Prices.oddPrices' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Lean/Exact/Combined.lean:65:0: 'Nonlinear.exact_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Lean/Exact/Combined.lean:66:0: 'Nonlinear.odd_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Lean/Exact/Combined.lean:67:0: 'Nonlinear.exact_even' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Lean/Exact/Combined.lean:68:0: 'Nonlinear.exact_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [4321/4323] Built AntSolution (403ms)
 Build completed successfully (4323 jobs).
 Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, AntClock.growth, AntClock.binary, AntClock.registers, AntClock.rigidity, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from AntSolution
 Running con-ron kernel on solution

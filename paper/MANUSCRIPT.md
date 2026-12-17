@@ -5,7 +5,7 @@ AI-assisted work awaiting independent human review. [Provenance and verification
 
 ## Abstract
 
-How much can a clock certify if it scores the ant and the board separately? On an $n$ by $n$ square require a gain of at least one on every internal move. We allow any function of the whole coloring as the board score. For a fixed cyclic word with positive fractions $p,q$ of right and left turns, the least possible range has order $\lambda^n/\sqrt n$, where $\lambda^2=1+2/(pq)$. For the two-phase ant we determine the minimum head and board ranges simultaneously. The optimal clock on an odd square can be identified with a construction of imfinn. On an even square the average of its four central translates is optimal. The normalized total range has distinct parity limits in ratio $4/3$. We also characterize when a fixed head score forces every minimizing board score to be additive.
+How much can a clock certify if it scores the ant and the board separately? On an $n$ by $n$ square require a gain of at least one on every internal move. We allow any function of the whole coloring as the board score. For a fixed cyclic word with positive fractions $p,q$ of right and left turns, the infimum of the range has order $\lambda^n/\sqrt n$, where $\lambda^2=1+2/(pq)$. For the two-phase ant we determine the minimum head and board ranges simultaneously. The optimal clock on an odd square can be identified with a construction of imfinn. On an even square the average of its four central translates is optimal. The normalized total range has distinct parity limits in ratio $4/3$. We also characterize when a fixed head score forces every minimizing board score to be additive.
 
 ## 1. Scope and antecedents
 
@@ -21,13 +21,15 @@ for every coloring and every allowed pose for which the destination is inside. W
 
 [Ke's exponential clock](https://www.kehao.me/papers/langtons-ant-clock/paper-v0.4.1.pdf) motivates the optimization. In [Ke's separated phase clocks, Lemma 2.1](https://doi.org/10.5281/zenodo.23844710), a constant increment on the plane forces additivity. Variable gains on a finite domain allow slack and missing transitions. We use the same context independence of a one-site change, now for inequalities.
 
-For the classical ant, **imfinn already established the order barrier**. The [lower bound](https://github.com/imfinn/langton-two-black/blob/09b7576aaf16819cc0595cb70ded8d3bd8789a4c/positive_speed/Langton/SquareClockBarrier.lean) permits an arbitrary board term and gives $3^{n-5}/\sqrt n$ for $n\ge4$. The [localized clock](https://github.com/imfinn/langton-two-black/blob/09b7576aaf16819cc0595cb70ded8d3bd8789a4c/positive_speed/Langton/SquareTimeClock.lean) and its weighted Delannoy estimates give matching order. The repository also [reports a stronger confinement bound](https://github.com/imfinn/langton-two-black/blob/55d4e6d3c6/positive_speed/GROWTH.md) with base $(3+\sqrt{17})/4$ using extra information. This makes it particularly useful to know what separation costs.
+For the classical ant, imfinn's [barrier](https://github.com/imfinn/langton-two-black/blob/09b7576aaf16819cc0595cb70ded8d3bd8789a4c/positive_speed/Langton/SquareClockBarrier.lean#L279-L324) bounds the head range and hence the total range for arbitrary board scores in either fixed arrival class. The total range is at least $3^{n-5}/\sqrt n$ for $n\ge4$. The [centered construction](https://github.com/imfinn/langton-two-black/blob/09b7576aaf16819cc0595cb70ded8d3bd8789a4c/positive_speed/Langton/SquareTimeClock.lean) gives matching order. Upstream true denotes left, so we encode phase $i$ by the negation of its turn bit and complement our even-vertical flag to obtain the upstream horizontal flag. [Source notes](SOURCES.md#imfinn) give the state correspondence. The questions here concern general mixed words and exact simultaneous binary thresholds. The repository also [reports a stronger confinement bound](https://github.com/imfinn/langton-two-black/blob/55d4e6d3c6/positive_speed/GROWTH.md) with base $(3+\sqrt{17})/4$ using extra information. This makes it particularly useful to know what separation costs.
 
-Our questions are the dependence on the cyclic word, exact component optima for the classical ant, and the form of all minimizing fields. No priority claim is intended. [Source comparison](SOURCES.md).
+We also ask when every optimal field must be additive. No priority claim is intended. [Source comparison](SOURCES.md).
 
 ## 2. Fixed heads and product constraints
 
 Fix $J$. Each allowed move reading phase $i$ at $z$ imposes an arc $i\to i+1$ of weight $1+J(P)-J(P')$ at that site. Keep the largest weight for duplicate arcs. The required field change is at least this weight in **every** context of the other cells.
+
+**Walk convention.** Each ant site has finitely many weighted arcs. More generally, suppose a feasible relation on a finite alphabet allows infinitely many weights for one ordered pair. Replace each nonempty family by its supremum. A feasible potential difference bounds the family above, so its supremum is a finite real. Satisfying all the original inequalities is equivalent to satisfying the supremum inequality. Leave missing pairs absent. Walks below use this finite reduced graph. A maximizing walk in it need not use weights attained in the original relation. Lean defines the lower envelope directly by taking the pointwise infimum of nonnegative feasible potentials.
 
 **Proposition 1.** An arbitrary feasible field can be replaced by a sum of site functions with the same head table and no increase in field or total range. This holds simultaneously for all upper budgets.
 
@@ -40,6 +42,10 @@ $$
 These comparisons need not form an ant orbit. Thus the least field range is $\sum_z D_z$, with $D_z=\max_i h_z(i)$, since each $h_z$ has minimum zero. A positive cycle makes the problem infeasible. For a constant word and $n\ge3$ there is an internal four-cycle of the required handedness, which can be repeated until the phases return. The equality of infima then holds vacuously.
 
 The direct Lean reduction instead takes the smallest excess of a given field over its minimum on a coordinate slice, minimizing that excess over contexts. Each inequality survives by taking a minimizing context at its destination. Changing each coordinate once to a minimizing phase bounds the sum of excesses by the available total drop. The graph proof uses the standard potential method for [difference constraints](https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/312f4a419009b58f8147b75975db4347_MIT6_046JS15_lec11.pdf#page=7).
+
+**Register extension.** Take a finite set of registers with independent finite nonempty alphabets, which may differ. Fix a real score $J$ on any control set, even an infinite one. Each rule tests and rewrites a single register and applies for every assignment of the other registers. If $J+F$ gains at least one on every such rule, there are local tables whose sum can replace $F$ with the same $J$ and no increase in the range of $F$.
+
+For a rule from $q$ to $r$ changing $i$ to $j$ at $z$, use the weight $1+J(q)-J(r)$. Each slice of $F$ at $z$ is a feasible potential. Subtract its minimum. The least nonnegative potential $h_z$ lies below every such normalized slice. Starting at any memory $p$, minimize each coordinate once, keeping the others fixed at their current values. When coordinate $z$ is reached it still has its original value $p_z$, so the drop at this step is at least $h_z(p_z)$. Summing gives $0\le\sum_z h_z(p_z)\le F(p)-\min F$. Only one summand changes on a rule, so the replacement satisfies every gain inequality. The argument needs the full product of memories. In [Registers.lean](../Lean/Separated/Registers.lean) the ant's pose serves as control and the old cell as the register.
 
 ## 3. Sharp order for every mixed word
 
@@ -165,7 +171,7 @@ For even sides index a site from the central seams by $i,j\ge0$. Its absolute di
 
 ## 6. When must every optimal field be additive?
 
-Fix a feasible head table. The following proof applies to any finite product with one-coordinate difference constraints. Retain $h_z,D_z$ from §2. Let $l_z(i)$ be the maximum weight starting at $i$, and set $g_z=D_z-l_z$. A phase is **critical** if $h_z(i)=g_z(i)$, equivalently it belongs to a heaviest walk. A site is **forced** if all feasible site functions have the same differences, with no range cap imposed.
+Fix a feasible head table. The compared rigidity criterion uses finitely many coordinates with a common finite nonempty alphabet and feasible one-coordinate difference constraints. Use the reduced graph of §2 throughout, including for critical phases and heaviest walks. Retain $h_z,D_z$ from §2. Let $l_z(i)$ be the maximum weight starting at $i$, and set $g_z=D_z-l_z$. A phase is **critical** if $h_z(i)=g_z(i)$, equivalently it belongs to a heaviest walk. A site is **forced** if all feasible site functions have the same differences, with no range cap imposed.
 
 **Theorem 4.** Every minimum-range field for this head is additive up to a constant if and only if at least one of the following holds.
 

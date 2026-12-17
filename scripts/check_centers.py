@@ -53,4 +53,4 @@ def check(n,v):
 
 if __name__=='__main__':
     print(sum(check(n,v) for n in range(1,65) for v in (0,1)),
-          'legal turns passed, both component optima verified for sides 1..64, both classes.')
+          'legal turns passed, component ranges of the centered witnesses match the formulas for sides 1..64, both classes.')

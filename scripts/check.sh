@@ -19,8 +19,14 @@ for mod in $mods; do
   echo "Building $mod"
   lean --exitOnPanic -o "$mod.olean" "$mod.lean"
 done
-lean --exitOnPanic AuditResults.lean
+lean --exitOnPanic -o AuditResults.olean AuditResults.lean
 lean --exitOnPanic --run ReplayAll.lean
 if [ -n "${LEAN4LEAN:-}" ]; then
-  "$LEAN4LEAN" -v Nonlinear Transfer Base Area Axes Lower Upper OddSpec Formula ExactOdd Prices Closed Combined Comparison Rigidity AntRigidity
+  # Export the fully qualified audit targets and their dependencies.
+  export LEAN_ABORT_ON_PANIC=1
+  targets=$(awk '/^#print axioms /{print $3}' AuditResults.lean)
+  test -n "$targets"
+  "$(lean --print-prefix)/bin/leanexport" AuditResults -- $targets > audit.ndjson
+  "$LEAN4LEAN" --import audit.ndjson
+  echo "Lean4Lean accepted the audit export."
 fi

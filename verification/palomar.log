@@ -76,6 +76,8 @@ Building AntSolution
 'AntClock.registers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AntClock.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
 Kernel replay passed for 39 targets in 43 modules.
-698880 legal turns passed, both component optima verified for sides 1..64, both classes.
+checked 14800 declarations
+Lean4Lean accepted the audit export.
+698880 legal turns passed, component ranges of the centered witnesses match the formulas for sides 1..64, both classes.
 LRR 324 internal inequalities passed. Field range 4 head range 3
 LRLRR 2500 internal inequalities passed. Field range 4 head range 2

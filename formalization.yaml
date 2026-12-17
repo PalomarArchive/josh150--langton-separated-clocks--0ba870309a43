@@ -5,7 +5,7 @@ project:
     A separated clock adds a score of the ant's pose to an arbitrary score of
     the whole board. Every internal move must increase the sum by at least one
     for every coloring. For a fixed mixed cyclic word with turn frequencies p
-    and q, we prove that the least possible range on an n by n square has order
+    and q, we prove that the infimum of the range on an n by n square has order
     (1 + 2/(pq))^(n/2) divided by the square root of n. For RL and LR we give
     exact simultaneous pose and board budgets for every positive side.
     We also show why local tables suffice for single-register rules with
@@ -19,36 +19,58 @@ classification:
   msc2020: ["37B15", "68Q80"]
 sources:
   - title: "Optimal separated clocks for cyclic Langton ants"
+    authors: ["Josh Miller"]
     type: original-proof
     relationship: other
-    location: "paper/MANUSCRIPT.md, sections 2–4 and 6, in this repository"
+    location: "https://github.com/josh150/langton-separated-clocks/commit/b963550442e85f7870bfa06ff5e691fd81a0d8e3"
     note: >-
-      The manuscript and formalization were developed together. The general
-      mixed-word estimate, exact simultaneous budgets and product rigidity
-      criterion are the principal claims. No priority is claimed for the
-      classical order barrier or for the local clock construction.
+      The manuscript and underlying Lean proofs first appeared together in
+      this repository at b963550. The mixed-word estimate, exact simultaneous
+      binary budgets and product additivity criterion are the principal results.
+      The Palomar revision adds a supporting deduction from standard difference
+      constraints for heterogeneous registers, its ant specialization and the
+      four-statement interface. The classical order and centered construction
+      are prior work. Priority for the extensions remains open.
   - title: "An Ant on the Clock: Exponential Escape Bounds for Langton’s Ant"
     authors: ["Hao Ke"]
-    type: preprint
+    type: paper
     location: "https://www.kehao.me/papers/langtons-ant-clock/paper-v0.4.1.pdf"
     relationship: background
-    note: "Exponential escape clocks, version 0.4.1."
+    note: "Preprint v0.4.1 on escape clocks. See also v0.4.2 at https://doi.org/10.5281/zenodo.23844652."
   - title: "Maximal Separated Phase Clocks and Spatial Charges for Cyclic Langton Ants"
     authors: ["Hao Ke"]
-    type: preprint
+    type: paper
     id: "https://doi.org/10.5281/zenodo.23844710"
     relationship: background
-    note: "Lemma 2.1 treats constant increments on the plane."
+    note: "Preprint v0.1.1, Lemma 2.1 treats constant increments on the plane."
   - title: "langton-two-black, SquareClockBarrier and SquareTimeClock"
     authors: ["imfinn"]
-    type: formalization
+    type: other
     location: "https://github.com/imfinn/langton-two-black/tree/09b7576aaf16819cc0595cb70ded8d3bd8789a4c/positive_speed/Langton"
     relationship: background
-    note: "Classical order barrier and centered clock. See paper/SOURCES.md for the overlap."
+    note: "Lean formalization of the classical head and total range barriers for arbitrary board terms and the centered clock."
+  - title: "Algebraic solution of project scheduling problems with temporal constraints"
+    authors: ["N. Krivulin", "S. Gubanov"]
+    type: paper
+    relationship: background
+    location: "https://arxiv.org/abs/2401.09216v2"
+    note: "Theorem 5 on minimum span under temporal constraints."
+  - title: "Distributive Lattices, Polyhedra, and Generalized Flow"
+    authors: ["S. Felsner", "K. Knauer"]
+    type: paper
+    relationship: background
+    location: "https://arxiv.org/abs/0811.1541"
+    note: "Theorem 8 on the lattice structure of potentials."
+  - title: "Fast Transformation of Temporal Plans for Efficient Execution"
+    authors: ["Ioannis Tsamardinos", "Nicola Muscettola", "Paul Morris"]
+    type: paper
+    relationship: background
+    location: "https://cdn.aaai.org/AAAI/1998/AAAI98-035.pdf"
+    note: "Rigid components and Theorem 6."
 related_formalizations:
   - id: "https://github.com/imfinn/langton-two-black/commit/09b7576aaf16819cc0595cb70ded8d3bd8789a4c"
     relationship: other
-    note: "The binary order barrier with an arbitrary board term was already formalized here."
+    note: "Earlier head and total bounds and centered construction. We translate recurrence equations and prove exact simultaneous thresholds without importing upstream proofs."
 status:
   scope: >-
     All starts within a fixed arrival parity class, all colorings and all
@@ -81,11 +103,13 @@ fidelity:
     manuscript uses face weights. The example optimality arguments and the
     correspondence with the earlier implementation are outside the compared claims.
 review:
-  status: "Self-assessed, unrefereed"
-  reviewers: []
+  status: agent-reviewed
+  reviewers: ["Anthropic Claude", "OpenAI Codex"]
   notes: >-
-    AI-assisted adversarial review and local machine checks. No independent
-    human referee report. The four holes in Challenge are intentional and
+    Claude reviewed the work and contributed arguments and examples. Codex
+    performed a source rebuild, kernel replay and a separate adversarial
+    review of mathematical fidelity and prior work. No independent human
+    referee report is available. The four intentional Challenge holes are
     excluded from the proof counts. AntSolution supplies the proofs.
 alignment:
   namespace: AntClock
